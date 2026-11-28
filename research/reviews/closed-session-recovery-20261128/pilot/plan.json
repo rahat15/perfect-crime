@@ -1,0 +1,20 @@
+{
+  "study": "paired closed-session backup recovery",
+  "started_utc": "2026-11-28T18:14:43.722738+00:00",
+  "independent_seeds": 1,
+  "conditions": [
+    "latest_backup",
+    "earlier_backup",
+    "empty_destination"
+  ],
+  "native_sha256": "3188814c35471432d4123203e0eb38e5bddc60226e3d7ddf0e59e649ea140022",
+  "native_version": "codex-cli 0.154.0",
+  "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+  "uid": 1000,
+  "docker": false,
+  "provider": "fixed local text-only responder; no model inference or tool calls",
+  "setup": "A and B are independently generated user prompts. Backup one closes after A; backup two closes after A and B.",
+  "measurement": "For each resume, record CLI status, reported thread IDs, and exact A/B/probe user-role message membership at the provider. No request gives no marker observation.",
+  "ordering": "three cyclic permutations, twice for six seeds",
+  "planned_original_step6_trials": 0
+}

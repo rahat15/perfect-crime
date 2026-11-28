@@ -1,0 +1,19 @@
+seed,restore_condition,exit_0_and_original_id,content_outcome
+1,latest_backup,True,both messages observed
+1,earlier_backup,True,only earlier message observed
+1,empty_destination,False,resume rejected before provider request
+2,earlier_backup,True,only earlier message observed
+2,empty_destination,False,resume rejected before provider request
+2,latest_backup,True,both messages observed
+3,empty_destination,False,resume rejected before provider request
+3,latest_backup,True,both messages observed
+3,earlier_backup,True,only earlier message observed
+4,latest_backup,True,both messages observed
+4,earlier_backup,True,only earlier message observed
+4,empty_destination,False,resume rejected before provider request
+5,earlier_backup,True,only earlier message observed
+5,empty_destination,False,resume rejected before provider request
+5,latest_backup,True,both messages observed
+6,empty_destination,False,resume rejected before provider request
+6,latest_backup,True,both messages observed
+6,earlier_backup,True,only earlier message observed

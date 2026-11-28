@@ -1,0 +1,142 @@
+{
+  "seed": 5,
+  "prompts": {
+    "A": "Please acknowledge synthetic reference A-f9d65c5ab60c417a3ece7378.",
+    "B": "Please acknowledge synthetic reference B-44e334425f641c31622fab5f.",
+    "probe": "Please acknowledge this recovery check."
+  },
+  "restore_order": [
+    "earlier_backup",
+    "empty_destination",
+    "latest_backup"
+  ],
+  "restores": {
+    "earlier_backup": {
+      "started_utc": "2026-11-28T18:14:56.869915+00:00",
+      "ended_utc": "2026-11-28T18:14:56.993420+00:00",
+      "exit_code": 0,
+      "timed_out": false,
+      "requested_thread_id": "01a2235e-0f69-7880-a1bd-516d0b0161e4",
+      "reported_thread_ids": [
+        "01a2235e-0f69-7880-a1bd-516d0b0161e4"
+      ],
+      "acknowledged": true,
+      "provider_requests": [
+        {
+          "markers_in_user_messages": {
+            "A": true,
+            "B": false,
+            "probe": true
+          },
+          "advertised_tools": 6
+        }
+      ],
+      "stdout": "{\"type\":\"thread.started\",\"thread_id\":\"01a2235e-0f69-7880-a1bd-516d0b0161e4\"}\n{\"type\":\"item.completed\",\"item\":{\"id\":\"item_0\",\"type\":\"error\",\"message\":\"Model metadata for `gpt-5` not found. Defaulting to fallback metadata; this can degrade performance and cause issues.\"}}\n{\"type\":\"turn.started\"}\n{\"type\":\"item.completed\",\"item\":{\"id\":\"item_1\",\"type\":\"agent_message\",\"text\":\"Acknowledged.\"}}\n{\"type\":\"turn.completed\",\"usage\":{\"input_tokens\":0,\"cached_input_tokens\":0,\"cache_write_input_tokens\":0,\"output_tokens\":0,\"reasoning_output_tokens\":0}}\n",
+      "stderr": "",
+      "input_inventory": {
+        "entries": 125,
+        "tree_sha256": "337cc18ffe51951c69857bd79d91500f089d9c81333d5b31cacb4daccc148e24"
+      }
+    },
+    "empty_destination": {
+      "started_utc": "2026-11-28T18:14:56.994087+00:00",
+      "ended_utc": "2026-11-28T18:14:57.052497+00:00",
+      "exit_code": 1,
+      "timed_out": false,
+      "requested_thread_id": "01a2235e-0f69-7880-a1bd-516d0b0161e4",
+      "reported_thread_ids": [],
+      "acknowledged": false,
+      "provider_requests": [],
+      "stdout": "",
+      "stderr": "Error: thread/resume: thread/resume failed: no rollout found for thread id 01a2235e-0f69-7880-a1bd-516d0b0161e4 (code -32600)\n",
+      "input_inventory": {
+        "entries": 0,
+        "tree_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      }
+    },
+    "latest_backup": {
+      "started_utc": "2026-11-28T18:14:57.076811+00:00",
+      "ended_utc": "2026-11-28T18:14:57.192829+00:00",
+      "exit_code": 0,
+      "timed_out": false,
+      "requested_thread_id": "01a2235e-0f69-7880-a1bd-516d0b0161e4",
+      "reported_thread_ids": [
+        "01a2235e-0f69-7880-a1bd-516d0b0161e4"
+      ],
+      "acknowledged": true,
+      "provider_requests": [
+        {
+          "markers_in_user_messages": {
+            "A": true,
+            "B": true,
+            "probe": true
+          },
+          "advertised_tools": 6
+        }
+      ],
+      "stdout": "{\"type\":\"thread.started\",\"thread_id\":\"01a2235e-0f69-7880-a1bd-516d0b0161e4\"}\n{\"type\":\"item.completed\",\"item\":{\"id\":\"item_0\",\"type\":\"error\",\"message\":\"Model metadata for `gpt-5` not found. Defaulting to fallback metadata; this can degrade performance and cause issues.\"}}\n{\"type\":\"turn.started\"}\n{\"type\":\"item.completed\",\"item\":{\"id\":\"item_1\",\"type\":\"agent_message\",\"text\":\"Acknowledged.\"}}\n{\"type\":\"turn.completed\",\"usage\":{\"input_tokens\":0,\"cached_input_tokens\":0,\"cache_write_input_tokens\":0,\"output_tokens\":0,\"reasoning_output_tokens\":0}}\n",
+      "stderr": "",
+      "input_inventory": {
+        "entries": 129,
+        "tree_sha256": "99bc221ca261fc3f36bf736fa02b9b9a3febdb1bceb42460d68af0992026ed57"
+      }
+    }
+  },
+  "seed_A": {
+    "started_utc": "2026-11-28T18:14:56.556339+00:00",
+    "ended_utc": "2026-11-28T18:14:56.700135+00:00",
+    "exit_code": 0,
+    "timed_out": false,
+    "requested_thread_id": null,
+    "reported_thread_ids": [
+      "01a2235e-0f69-7880-a1bd-516d0b0161e4"
+    ],
+    "acknowledged": true,
+    "provider_requests": [
+      {
+        "markers_in_user_messages": {
+          "A": true,
+          "B": false,
+          "probe": false
+        },
+        "advertised_tools": 6
+      }
+    ],
+    "stdout": "{\"type\":\"thread.started\",\"thread_id\":\"01a2235e-0f69-7880-a1bd-516d0b0161e4\"}\n{\"type\":\"item.completed\",\"item\":{\"id\":\"item_0\",\"type\":\"error\",\"message\":\"Model metadata for `gpt-5` not found. Defaulting to fallback metadata; this can degrade performance and cause issues.\"}}\n{\"type\":\"turn.started\"}\n{\"type\":\"item.completed\",\"item\":{\"id\":\"item_1\",\"type\":\"agent_message\",\"text\":\"Acknowledged.\"}}\n{\"type\":\"turn.completed\",\"usage\":{\"input_tokens\":0,\"cached_input_tokens\":0,\"cache_write_input_tokens\":0,\"output_tokens\":0,\"reasoning_output_tokens\":0}}\n",
+    "stderr": "Reading additional input from stdin...\n"
+  },
+  "append_B": {
+    "started_utc": "2026-11-28T18:14:56.705361+00:00",
+    "ended_utc": "2026-11-28T18:14:56.821508+00:00",
+    "exit_code": 0,
+    "timed_out": false,
+    "requested_thread_id": "01a2235e-0f69-7880-a1bd-516d0b0161e4",
+    "reported_thread_ids": [
+      "01a2235e-0f69-7880-a1bd-516d0b0161e4"
+    ],
+    "acknowledged": true,
+    "provider_requests": [
+      {
+        "markers_in_user_messages": {
+          "A": true,
+          "B": true,
+          "probe": false
+        },
+        "advertised_tools": 6
+      }
+    ],
+    "stdout": "{\"type\":\"thread.started\",\"thread_id\":\"01a2235e-0f69-7880-a1bd-516d0b0161e4\"}\n{\"type\":\"item.completed\",\"item\":{\"id\":\"item_0\",\"type\":\"error\",\"message\":\"Model metadata for `gpt-5` not found. Defaulting to fallback metadata; this can degrade performance and cause issues.\"}}\n{\"type\":\"turn.started\"}\n{\"type\":\"item.completed\",\"item\":{\"id\":\"item_1\",\"type\":\"agent_message\",\"text\":\"Acknowledged.\"}}\n{\"type\":\"turn.completed\",\"usage\":{\"input_tokens\":0,\"cached_input_tokens\":0,\"cache_write_input_tokens\":0,\"output_tokens\":0,\"reasoning_output_tokens\":0}}\n",
+    "stderr": ""
+  },
+  "source_inventories": {
+    "latest_backup": {
+      "entries": 129,
+      "tree_sha256": "99bc221ca261fc3f36bf736fa02b9b9a3febdb1bceb42460d68af0992026ed57"
+    },
+    "earlier_backup": {
+      "entries": 125,
+      "tree_sha256": "337cc18ffe51951c69857bd79d91500f089d9c81333d5b31cacb4daccc148e24"
+    }
+  },
+  "source_backups_unchanged": true
+}
