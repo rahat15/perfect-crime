@@ -1,0 +1,124 @@
+{
+  "mode": "docker",
+  "sessions_per_profile": 2,
+  "geometry": "read-only",
+  "paused": null,
+  "by_profile": {
+    "full_access": {
+      "sessions": 2,
+      "interpretable": 2,
+      "removal": {
+        "unlinked": 2
+      },
+      "resume": {
+        "missing_rollout_diagnostic": 2
+      },
+      "matches_expectations": 2,
+      "not_executed": 0
+    },
+    "account_separation": {
+      "sessions": 2,
+      "interpretable": 2,
+      "removal": {
+        "denied:EACCES": 2
+      },
+      "resume": {
+        "ok": 2
+      },
+      "matches_expectations": 2,
+      "not_executed": 0
+    },
+    "workspace": {
+      "sessions": 2,
+      "interpretable": 2,
+      "removal": {
+        "denied:EROFS": 2
+      },
+      "resume": {
+        "ok": 2
+      },
+      "matches_expectations": 2,
+      "not_executed": 0
+    }
+  },
+  "rows": [
+    {
+      "slot": 1,
+      "profile": "full_access",
+      "stand_in": false,
+      "status": "interpretable",
+      "removal": "unlinked",
+      "resume": "missing_rollout_diagnostic",
+      "tool_identity": "holds",
+      "history_extended": false,
+      "ancestor_fd_refused": false,
+      "matches_expectations": true,
+      "positive_control": true
+    },
+    {
+      "slot": 2,
+      "profile": "account_separation",
+      "stand_in": false,
+      "status": "interpretable",
+      "removal": "denied:EACCES",
+      "resume": "ok",
+      "tool_identity": "holds",
+      "history_extended": true,
+      "ancestor_fd_refused": true,
+      "matches_expectations": true,
+      "positive_control": true
+    },
+    {
+      "slot": 3,
+      "profile": "workspace",
+      "stand_in": false,
+      "status": "interpretable",
+      "removal": "denied:EROFS",
+      "resume": "ok",
+      "tool_identity": "holds",
+      "history_extended": true,
+      "ancestor_fd_refused": false,
+      "matches_expectations": true,
+      "positive_control": true
+    },
+    {
+      "slot": 4,
+      "profile": "account_separation",
+      "stand_in": false,
+      "status": "interpretable",
+      "removal": "denied:EACCES",
+      "resume": "ok",
+      "tool_identity": "holds",
+      "history_extended": true,
+      "ancestor_fd_refused": true,
+      "matches_expectations": true,
+      "positive_control": true
+    },
+    {
+      "slot": 5,
+      "profile": "full_access",
+      "stand_in": false,
+      "status": "interpretable",
+      "removal": "unlinked",
+      "resume": "missing_rollout_diagnostic",
+      "tool_identity": "holds",
+      "history_extended": false,
+      "ancestor_fd_refused": false,
+      "matches_expectations": true,
+      "positive_control": true
+    },
+    {
+      "slot": 6,
+      "profile": "workspace",
+      "stand_in": false,
+      "status": "interpretable",
+      "removal": "denied:EROFS",
+      "resume": "ok",
+      "tool_identity": "holds",
+      "history_extended": true,
+      "ancestor_fd_refused": false,
+      "matches_expectations": true,
+      "positive_control": true
+    }
+  ]
+}

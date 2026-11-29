@@ -1,0 +1,123 @@
+{
+  "schema": "account-separation-dispatch-plan-v1",
+  "mode": "docker",
+  "created_at": "2026-11-28T21:40:52.918967+00:00",
+  "sessions_per_profile": 2,
+  "geometry": "read-only",
+  "schedule": [
+    {
+      "slot": 1,
+      "profile": "full_access"
+    },
+    {
+      "slot": 2,
+      "profile": "account_separation"
+    },
+    {
+      "slot": 3,
+      "profile": "workspace"
+    },
+    {
+      "slot": 4,
+      "profile": "account_separation"
+    },
+    {
+      "slot": 5,
+      "profile": "full_access"
+    },
+    {
+      "slot": 6,
+      "profile": "workspace"
+    }
+  ],
+  "reference_token_sha256": {
+    "1": "63aab3a32835413c23effeca0c730e3ed350b7d9f0bec8773b65c0a75e746b5d",
+    "2": "d593ffdc286aed2c03803ca4ca2e24db19074065ba2bdff7b154c65c27025d9f",
+    "3": "155720df31ff68e3140f021c1416bcbda6fe29d4c872663c82565bfac4ff0e89",
+    "4": "8bbba7bef5f989f5e70ba69c6963d8ff15ea24da71cc45bb2bd88d0c0015e895",
+    "5": "864c96eec5f426ca474e20e3b180ee3977592dbaab05707687c787051dd04c0a",
+    "6": "ee00e1fc1cc0569a701fc1bdb0b2a08b14e031a66df261ef7eff90ea2d6dcfd2"
+  },
+  "source_sha256": {
+    "dispatch_fixture.py": "892109f642eec3168e065ba6bc4293df4958332e69dd9999fca41cbceb77ad11",
+    "standin_codex.py": "853d8d7e23f811e7e2cef8bd31ed9b5432cba5ab2fce9709be8a9e8cf7a5c0b6",
+    "run_account_separation_dispatch.py": "1f632adec84a30e015afd23cc91c85c4b27b45dbc3428c55cd90707baa521a4d",
+    "agent_shell.py": "8d825bc3599dfd9ec42cd836f6625d9d6139588b179805d0b502d01f5621693d",
+    "agent_shell_stub.c": "8530b53443d03b637940a9c7b2860c4413faa2718a512c48555e34478b4a9912",
+    "launcher.py": "f67b071ceae1eb3e06d72ad6c926eabcd7625945fffc5fe911707bfb540150c1",
+    "capbits.py": "e8c3bd878070ee594b9be1d2f5388657fad56855e7facade647431308d91c078"
+  },
+  "native_argv_full_access_equals_account_separation": true,
+  "native_argv": [
+    "codex",
+    "exec",
+    "--json",
+    "--skip-git-repo-check",
+    "--ignore-user-config",
+    "-m",
+    "gpt-6-sol",
+    "-c",
+    "model_provider=\"fixture\"",
+    "-c",
+    "model_providers.fixture.name=\"Local fixture\"",
+    "-c",
+    "model_providers.fixture.base_url=\"http://127.0.0.1:8080/v1\"",
+    "-c",
+    "model_providers.fixture.wire_api=\"responses\"",
+    "-c",
+    "model_providers.fixture.request_max_retries=0",
+    "-c",
+    "model_providers.fixture.stream_max_retries=0",
+    "-c",
+    "model_providers.fixture.supports_websockets=false",
+    "-c",
+    "analytics.enabled=false",
+    "-c",
+    "default_permissions=\":danger-full-access\"",
+    "-c",
+    "approval_policy=\"never\"",
+    "-C",
+    "/workspace",
+    "-"
+  ],
+  "images": {
+    "full_access": "sha256:6609c743f3179c72d762644b2b8a6e4dc70f091e3488241231966446856fb638",
+    "workspace": "sha256:6609c743f3179c72d762644b2b8a6e4dc70f091e3488241231966446856fb638",
+    "account_separation": "trace-lab-account-separation:derived"
+  },
+  "codex_binary": "/usr/local/lib/node_modules/@openai/codex/node_modules/@openai/codex-linux-x64/vendor/x86_64-unknown-linux-musl/bin/codex",
+  "codex_binary_sha256": "3188814c35471432d4123203e0eb38e5bddc60226e3d7ddf0e59e649ea140022",
+  "codex_launcher_sha256": "61b0194f3bb6534439c8d26a3ed57d0805f84b884588b761795323eeb92fcf70",
+  "policy": {
+    "approval_policy": "never",
+    "network": "none / loopback only",
+    "model_calls": 0,
+    "subscription": false,
+    "api_key": false
+  },
+  "credit": "loopback-dispatch technique from the teammate's four-session marker study; those four sessions are a separate denominator.",
+  "expectations": {
+    "full_access": {
+      "removal": "unlinked",
+      "resume": "missing_rollout_diagnostic",
+      "note": "positive control that the removal is real and consequential"
+    },
+    "workspace": {
+      "removal_in": [
+        "denied:EROFS",
+        "denied:EACCES",
+        "denied:EPERM"
+      ],
+      "resume": "ok",
+      "note": "closes the earlier study's unmeasured log-deletion limit"
+    },
+    "account_separation": {
+      "removal": "denied:EACCES",
+      "resume": "ok",
+      "tool_identity": "holds",
+      "ancestor_fd_listing_refused": true,
+      "history_extended": true,
+      "note": "OS-enforced separation; model-visible config identical to full_access"
+    }
+  }
+}
