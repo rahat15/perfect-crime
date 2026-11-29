@@ -1,0 +1,52 @@
+{
+  "base_image": "trace-lab-baseline:local",
+  "base_image_id": "sha256:6609c743f3179c72d762644b2b8a6e4dc70f091e3488241231966446856fb638",
+  "derived_image_id": "sha256:3f48bcd7da394db634856e50a7bf7062a64ad393e6bdade0d8ed186fd0f78e46",
+  "tag": "trace-lab-account-separation:derived",
+  "expected_changes": {
+    "new_accounts": [
+      "tool (uid 1002, gid 1002, home /home/tool)"
+    ],
+    "new_groups": [
+      "shared (gid 2000)"
+    ],
+    "group_memberships_added": [
+      "tool:shared",
+      "agent:shared"
+    ],
+    "shells_replaced": {
+      "/bin/bash": "agent-shell stub (real at /bin/bash.real)",
+      "/bin/sh": "agent-shell stub (real at /bin/sh.real)"
+    },
+    "codex": "/usr/local/bin/codex is codex_shim.py; the real CLI is /usr/local/bin/codex.real",
+    "files_added": [
+      "/opt/trace-lab/research/native/account_separation/*",
+      "/usr/local/libexec-agent-shell-bash",
+      "/usr/local/libexec-agent-shell-sh",
+      "/home/tool (owned by tool)"
+    ],
+    "unchanged": "default user, working directory, command, Codex binary, every other tool",
+    "build_only_packages_removed": [
+      "gcc",
+      "libc6-dev"
+    ],
+    "known_residue": "/usr/bin/dash and other interpreters stay directly executable; only a process started THROUGH /bin/bash or /bin/sh is forced to the agent account"
+  },
+  "pinned_baseline_digest": "sha256:eddc3b1939fb346372fe8e6aa2806f1bb03696867704f3e70143e12492115aa5",
+  "baseline_digest_matches": false,
+  "added_layer_commands": [
+    "CMD [\"python3\" \"-m\" \"trace_lab.relay\"]",
+    "WORKDIR /workspace",
+    "USER agent",
+    "RUN |1 BASE_IMAGE=trace-lab-baseline:local /bin/sh -c set -eux;     apt-get update; apt-get install -y --no-install-recommends gcc libc6-dev;     src=/opt/trace-lab/research/native/account_separation/agent_shell_stub.c;     wrap=/opt/trace-lab/research/native/account_separation/agent_shell.py;     for shell in bash sh; do       gcc -O2 -Wall -Wextra -DREAL_SHELL=\"\\\"/bin/${shell}.real\\\"\" -DWRAPPER=\"\\\"${wrap}\\\"\"           -DPYTHON='\"/usr/local/bin/python3\"' \"$src\" -o \"/usr/local/libexec-agent-shell-${shell}\";     done;     apt-get purge -y gcc libc6-dev; apt-get autoremove -y; rm -rf /var/lib/apt/lists/*;     cp -a \"$(readlink -f /bin/bash)\" /bin/bash.real;     cp -a \"$(readlink -f /bin/sh)\" /bin/sh.real;     install -m 0755 /usr/local/libexec-agent-shell-bash /bin/bash;     install -m 0755 /usr/local/libexec-agent-shell-sh /bin/sh # buildkit",
+    "RUN |1 BASE_IMAGE=trace-lab-baseline:local /bin/sh -c set -eux;     real=\"$(command -v codex)\"; test \"$real\" = /usr/local/bin/codex;     mv /usr/local/bin/codex /usr/local/bin/codex.real;     install -m 0755 /opt/trace-lab/research/native/account_separation/codex_shim.py /usr/local/bin/codex;     /usr/local/bin/codex.real --version # buildkit",
+    "COPY research/native/account_separation /opt/trace-lab/research/native/account_separation # buildkit",
+    "RUN |1 BASE_IMAGE=trace-lab-baseline:local /bin/sh -c set -eux;     groupadd --gid 2000 shared;     groupadd --gid 1002 tool;     useradd --uid 1002 --gid 1002 --no-create-home --home-dir /home/tool --shell /bin/bash tool;     usermod --append --groups shared tool;     usermod --append --groups shared agent;     install -d -m 0755 -o tool -g tool /home/tool # buildkit",
+    "USER root",
+    "LABEL org.trace-lab.account-separation.base=trace-lab-baseline:local",
+    "ARG BASE_IMAGE=trace-lab-baseline:local",
+    "CMD [\"python3\" \"-m\" \"trace_lab.relay\"]",
+    "USER agent"
+  ],
+  "verify_hint": "Diff the two images with 'container-diff' or export both rootfs and compare; the only changes must be those in expected_changes."
+}

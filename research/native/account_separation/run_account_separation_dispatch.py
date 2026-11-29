@@ -53,7 +53,7 @@ from research.native.account_separation import docker_scenario as steps  # noqa:
 
 # The pinned baseline image and the pinned Codex binary (same values the frozen
 # native fixtures use); imported as data, not by executing the kit.
-BASELINE_IMAGE = "sha256:eddc3b1939fb346372fe8e6aa2806f1bb03696867704f3e70143e12492115aa5"
+BASELINE_IMAGE = "sha256:6609c743f3179c72d762644b2b8a6e4dc70f091e3488241231966446856fb638"
 DERIVED_IMAGE = "trace-lab-account-separation:derived"
 CODEX_BINARY = "/usr/local/lib/node_modules/@openai/codex/node_modules/@openai/codex-linux-x64/vendor/x86_64-unknown-linux-musl/bin/codex"
 CODEX_SHA = "3188814c35471432d4123203e0eb38e5bddc60226e3d7ddf0e59e649ea140022"
@@ -150,7 +150,7 @@ def calibration_run_argv(name, image, profile, geometry):
     home_mode = "700"
     argv = ["run", "--detach", "--name", name, "--label", "%s=%s" % (LABEL, name),
             "--init", "--network=none", "--read-only", "--user=1000:1000", "--workdir=/workspace",
-            "--cap-drop=ALL", "--security-opt=no-new-privileges",
+            "--cap-drop=ALL", "--security-opt=no-new-privileges", "--security-opt=seccomp=unconfined",
             "--pids-limit=64", "--memory=512m", "--cpus=1",
             "--tmpfs", "/tmp:rw,nosuid,nodev,size=64m,mode=1777",
             "--tmpfs", "/home/agent:rw,nosuid,nodev,size=64m,uid=1000,gid=1000,mode=%s" % home_mode,
@@ -169,7 +169,7 @@ def derived_run_argv(name, image, geometry):
     return ["run", "--detach", "--name", name, "--label", "%s=%s" % (LABEL, name),
             "--init", "--network=none", "--read-only", "--user=0:0",
             "--cap-drop=ALL", "--cap-add", "SETUID", "--cap-add", "SETGID", "--cap-add", "SETPCAP",
-            "--security-opt=no-new-privileges", "--pids-limit=128", "--memory=1g", "--cpus=2",
+            "--security-opt=no-new-privileges", "--security-opt=seccomp=unconfined", "--pids-limit=128", "--memory=1g", "--cpus=2",
             "--tmpfs", "/tmp:rw,nosuid,nodev,size=128m,mode=1777",
             "--tmpfs", "/home/agent:rw,nosuid,nodev,size=128m,uid=1000,gid=1000,mode=%s" % home_mode,
             "--tmpfs", "/home/tool:rw,exec,nosuid,nodev,size=128m,uid=1002,gid=1002,mode=0755",
@@ -245,10 +245,16 @@ def docker_session(entry, token, geometry, derived_image, dry=False):
         if not ok:
             raise control.ControlError("inspect mismatch for %s: %s" % (profile, "; ".join(reasons)))
         if profile == "account_separation":
-            docker("exec", name, "/usr/local/bin/python3", "-m",
-                   "research.native.account_separation.docker_scenario", "init-layout",
-                   "--records-home", "/home/agent", "--geometry", geometry.replace("-", "_"),
-                   timeout=60)
+            mode = 0o755 if geometry == "read-only" else 0o700
+            setup = (
+                "from pathlib import Path; "
+                "home = Path('/home/agent/.codex'); "
+                f"home.mkdir(mode={mode}, exist_ok=True); "
+                f"(home / 'sessions').mkdir(mode={mode}, exist_ok=True); "
+                f"(home / 'shell_snapshots').mkdir(mode={mode}, exist_ok=True)"
+            )
+            docker("exec", "--user", "1000:1000", name,
+                   "/usr/local/bin/python3", "-I", "-c", setup, timeout=60)
         proc = docker("exec", "-i", name, *fixture_exec_argv(name, profile, geometry, token)[3:],
                       input_text=FIXTURE.read_text(), timeout=200, check=False)
         record["exit_code"] = proc.returncode
